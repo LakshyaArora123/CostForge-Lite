@@ -1,0 +1,25 @@
+{
+  "_version": "1.82.0",
+  "sap.app": {
+    "id": "lite.parts", "type": "application", "title": "Parts catalog",
+    "applicationVersion": { "version": "1.0.0" },
+    "dataSources": { "api": {
+      "uri": "/odata/v4/costing/", "type": "OData", "settings": { "odataVersion": "4.0" }
+    }}
+  },
+  "sap.ui": { "technology": "UI5", "deviceTypes": { "desktop": true, "tablet": true, "phone": true } },
+  "sap.ui5": {
+    "dependencies": { "minUI5Version": "1.154.0", "libs": { "sap.m": {}, "sap.fe.templates": {}, "sap.ui.core": {} } },
+    "models": { "": { "dataSource": "api", "settings": {
+      "synchronizationMode": "None", "operationMode": "Server", "autoExpandSelect": true
+    }}},
+    "routing": {
+      "routes": [{ "pattern": ":?query:", "name": "PartsList", "target": "PartsList" }],
+      "targets": { "PartsList": {
+        "type": "Component", "id": "PartsList", "name": "sap.fe.templates.ListReport",
+        "options": { "settings": { "contextPath": "/Parts", "initialLoad": true, "variantManagement": "None" } }
+      }}
+    },
+    "flexEnabled": false
+  }
+}
