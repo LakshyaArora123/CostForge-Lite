@@ -1,0 +1,10 @@
+ID,name,unit,ownCost
+MOTOR,Induction motor,unit,400
+STATOR,Stator,unit,200
+ROTOR,Rotor,unit,200
+STEEL,Electrical steel,kg,200
+COPPER,Copper wire,kg,400
+INSULATION,Insulation,kit,100
+SHAFT,Shaft,unit,300
+FRAME,Motor frame,unit,600
+BEARING,Bearing,unit,200
