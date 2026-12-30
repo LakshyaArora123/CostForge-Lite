@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Motor costing · CostForge Lite</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header><nav>
+    <strong><i aria-hidden="true"></i>CostForge <small>Lite</small></strong>
+    <a href="/parts/index.html" target="_blank" rel="noopener">Fiori parts catalog</a>
+  </nav></header>
+  <main>
+    <h1>Induction motor</h1>
+    <p>Compare a material price change against the original cost of one motor.</p>
+    <form id="inputs">
+      <label>Material<select id="material" required><option value="STEEL">Electrical steel</option></select></label>
+      <label>Price change (%)<input id="percent" type="number" value="10" min="-100" max="500" step="0.01" required></label>
+      <label>Selling price (₹)<input id="sellingPrice" type="number" value="5000" min="0.01" max="9999999999.99" step="0.01" required></label>
+      <button>Calculate</button><button type="reset">Reset</button>
+    </form>
+    <div id="status" role="status">Loading sample data…</div>
+    <section id="results" hidden>
+      <div id="metrics"></div>
+      <div class="split">
+        <article>
+          <h2>Bill of materials</h2>
+          <p>Cost per unit, including any child parts and processing.</p>
+          <table>
+            <thead><tr><th>Part</th><th>Baseline</th><th>Scenario</th><th>Change</th></tr></thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </article>
+        <article>
+          <h2>Recalculation path</h2>
+          <p id="count"></p>
+          <div id="path"></div>
+          <details><summary>View quantities per assembly</summary><div id="quantities"></div></details>
+        </article>
+      </div>
+    </section>
+    <footer>Sample data · INR · Changes apply to this comparison only</footer>
+  </main>
+</body>
+</html>
